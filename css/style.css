@@ -1,0 +1,373 @@
+/* ===== Google Font ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===== Root Variables ===== */
+:root {
+  --sidebar-width: 420px;
+  --primary: #4361ee;
+  --primary-light: #eef1ff;
+  --accent: #f72585;
+  --surface: rgba(255, 255, 255, 0.85);
+  --surface-solid: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #6c757d;
+  --border-color: #e9ecef;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  color: var(--text-primary);
+}
+
+/* ===== Map ===== */
+#map {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  transition: left 0.3s ease;
+}
+
+#map.expanded {
+  left: 0;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--surface-solid);
+  border-right: 1px solid var(--border-color);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.sidebar.collapsed {
+  transform: translateX(-100%);
+}
+
+.sidebar-header {
+  background: linear-gradient(135deg, var(--primary), #7209b7);
+  color: white;
+  padding: 1.25rem 1.5rem;
+  flex-shrink: 0;
+}
+
+.sidebar-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #ced4da transparent;
+}
+
+.sidebar-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-body::-webkit-scrollbar-thumb {
+  background: #ced4da;
+  border-radius: 10px;
+}
+
+/* ===== Sidebar Toggle Button ===== */
+.sidebar-toggle {
+  position: fixed;
+  top: 14px;
+  left: var(--sidebar-width);
+  z-index: 1001;
+  width: 36px;
+  height: 36px;
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-color);
+  border-left: none;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  color: var(--text-primary);
+}
+
+.sidebar-toggle:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.sidebar-toggle.shifted {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+/* ===== Panel Cards ===== */
+.panel-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: var(--transition);
+  background: var(--surface-solid);
+}
+
+.panel-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-header {
+  cursor: pointer;
+  padding: 0.875rem 1rem;
+  background: #f8f9fa;
+  border-bottom: 1px solid var(--border-color);
+  transition: var(--transition);
+  user-select: none;
+}
+
+.panel-header:hover {
+  background: #eef1ff;
+}
+
+.panel-header .icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.panel-body {
+  padding: 1rem;
+}
+
+/* ===== Line Color Chips ===== */
+.line-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Station/Edge List ===== */
+.item-list {
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.item-list .list-group-item {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  border-left: none;
+  border-right: none;
+  transition: var(--transition);
+}
+
+.item-list .list-group-item:hover {
+  background: var(--primary-light);
+}
+
+.item-list .list-group-item.inactive-item {
+  opacity: 0.5;
+  background: #f8f9fa;
+}
+
+/* ===== Custom Form Switch (bigger) ===== */
+.form-switch-lg .form-check-input {
+  width: 2.5em;
+  height: 1.3em;
+  cursor: pointer;
+}
+
+/* ===== Map Point Selection ===== */
+.selection-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* ===== Penalty Slider ===== */
+input[type="range"].penalty-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  outline: none;
+}
+
+input[type="range"].penalty-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid white;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+input[type="range"].penalty-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid white;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+/* ===== Path Result Card ===== */
+.path-result {
+  background: linear-gradient(135deg, #eef1ff, #f3e8ff);
+  border: 1px solid #d4d8ff;
+  border-radius: 10px;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Leaflet Popup Override ===== */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-md) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px !important;
+  font-size: 0.85rem !important;
+}
+
+/* ===== Station Markers (pulsing for selected) ===== */
+.station-marker-selected {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 12px rgba(67, 97, 238, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(67, 97, 238, 0);
+  }
+}
+
+/* ===== Loading spinner ===== */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  transition: opacity 0.5s;
+}
+
+.loading-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== Info Box on Map ===== */
+.map-info-box {
+  background: var(--surface-solid);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  min-width: 160px;
+}
+
+/* ===== Autocomplete ===== */
+.autocomplete-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 10;
+  max-height: 200px;
+  overflow-y: auto;
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.autocomplete-list .list-group-item {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-left: none;
+  border-right: none;
+}
+
+.autocomplete-list .list-group-item:hover,
+.autocomplete-list .list-group-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 100vw;
+  }
+
+  #map {
+    left: 0;
+  }
+
+  .sidebar-toggle {
+    left: 0;
+    top: 10px;
+  }
+
+  .sidebar-toggle.shifted {
+    left: 0;
+  }
+}
